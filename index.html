@@ -608,7 +608,7 @@
           document.body.appendChild(box);
         }
         var a = read();
-        box.textContent = 'DIAG v4.6.2 (' + a.length + ')  [klepni sem = smazat]\n' + a.join('\n');
+        box.textContent = 'DIAG v4.6.3 (' + a.length + ')  [klepni sem = smazat]\n' + a.join('\n');
         box.onclick = function(){ try { localStorage.removeItem(KEY); } catch(e){} render(); };
         box.scrollTop = box.scrollHeight;
       }
@@ -2780,7 +2780,7 @@ var I18N = {
     refresh_btn:'OBNOVIT',
     copy_prompt:'Zkopíruj odkaz:',
     total_visitors:'👁 TOTAL VISITORS',
-    footer_text:'© KLADYXLAND project. TRANSMISSION UNIT 01 · ČISTĚ NEZÁVISLÝ SOUKROMÝ PROJEKT · Artwork by Michal Kovalčík -Kladyx-2026-27',
+    footer_text:'© KLADYXLAND project. TRANSMISSION UNIT 01 · ČISTĚ NEZÁVISLÝ SOUKROMÝ PROJEKT · Artwork by Michal Kovalčík -Kladyx-2027-28',
     // WEATHER
     humidity:'Vlhkost',
     // DB COUNTS
@@ -2898,7 +2898,7 @@ var I18N = {
     refresh_btn:'REFRESH',
     copy_prompt:'Copy link:',
     total_visitors:'👁 TOTAL VISITORS',
-    footer_text:'© KLADYXLAND project. TRANSMISSION UNIT 01 · PURELY INDEPENDENT PRIVATE PROJECT · Artwork by Michal Kovalčík -Kladyx-2026-27',
+    footer_text:'© KLADYXLAND project. TRANSMISSION UNIT 01 · PURELY INDEPENDENT PRIVATE PROJECT · Artwork by Michal Kovalčík -Kladyx-2027-28',
     humidity:'Humidity',
     polozek:'items', desek:'records',
     confirm_reload:'A new version is available. Reload the page?',
@@ -4537,7 +4537,7 @@ if (document.readyState === 'loading') {
     });
   }, 5000);
 
-  const CURRENT_VERSION = '4.6.2';
+  const CURRENT_VERSION = '4.6.3';
 
   // Auto-login při načtení stránky – admin režim řídí onAuthStateChanged (ne localStorage příznak)
   window.addEventListener('load', async function() {
