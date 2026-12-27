@@ -608,7 +608,7 @@
           document.body.appendChild(box);
         }
         var a = read();
-        box.textContent = 'DIAG v4.6.3 (' + a.length + ')  [klepni sem = smazat]\n' + a.join('\n');
+        box.textContent = 'DIAG v4.6.4 (' + a.length + ')  [klepni sem = smazat]\n' + a.join('\n');
         box.onclick = function(){ try { localStorage.removeItem(KEY); } catch(e){} render(); };
         box.scrollTop = box.scrollHeight;
       }
@@ -994,7 +994,7 @@
     // Načíst texty podle aktuálního jazyka
     // Načtení CS editovatelných textů z Firebase (jednorázově)
     get(ref(db, 'content/intro')).then(function(s) {
-      if (s.exists()) { var el = document.getElementById('intro-text'); if (el) el.innerHTML = s.val(); }
+      if (s.exists()) { var el = document.getElementById('intro-text'); if (el) el.innerHTML = s.val(); window._introRaw = s.val(); if (window._fillIntroEdit) window._fillIntroEdit(); }
     }).catch(function(){});
     get(ref(db, 'content/hwDisclaimer')).then(function(s) {
       if (s.exists()) { var el = document.getElementById('hw-disclaimer-text'); if (el) el.innerHTML = s.val(); }
@@ -2509,13 +2509,12 @@
 
         <div class="card">
           <h3 data-i18n="intro_title">Broadcasting from the Dark Side of Sound</h3>
-          <p id="intro-text">Vítej na KLADYXLANDU LIVE : DETECTED. Pouštím jakoukoliv hudbu a hity uplynulých let, ke kterým máme společné vzpomínky. Každé vysílání je návrat k trackům, které nás provázely v klubech, v rádiu i doma ve sluchátkách.<br><br>
-🔊🎶 <strong>ON AIR:</strong> Stream zapínám, když přijde chuť pustit si něco do uší.<br><br>
-🎛️🎚️ <strong>V SETU:</strong> Hudba běží (rádio) — někdy mix, někdy freestyle chaos. Prostě co mě zrovna napadne.<br><br>
-🟥⬛ <strong>BEZ ROZPISU:</strong> Žádné termíny, žádné povinnosti.<br><br>
-🟪⬛ <strong>BEZ TLAKU:</strong> Jen čistá radost z audia.<br><br>
-🟩🖤 <strong>KOMUNITA:</strong> Kdo je u toho, ten je uvnitř.<br><br>
-Vše jsem si navrhl, propojil sám bez pomoci dalšího člověka, jen já a AI asistent — a proto se omlouvám za chyby v projektu 🚦🎇🔊🎧. .</p>
+          <p id="intro-text">Vítej na KLADYXLAND LIVE: DETECTED!<br><br>
+Pouštím hity uplynulých let, ke kterým máme společné vzpomínky. Každé vysílání je návrat ke skladbám, které nás provázely v klubech, v rádiu i doma ve sluchátkách.<br><br>
+🔊 <strong>ON AIR:</strong> Bez rozpisu a bez povinností. Stream zapínám, když mám chuť hrát.<br><br>
+🎛️ <strong>V SETU:</strong> Někdy rádio, někdy mix, někdy freestyle chaos. Prostě co mě zrovna napadne.<br><br>
+🖤 <strong>KOMUNITA:</strong> Kdo poslouchá, patří k nám. Napiš do chatu, odkud jsi.<br><br>
+🎧 Celý KLADYXLAND jsem navrhl a propojil sám, jen s pomocí AI asistenta. Svítí ON AIR? Pusť si mě!</p>
           <p id="intro-text-en" style="display:none;">Welcome to KLADYXLAND LIVE: DETECTED. I play all kinds of music and hits from the past years that we share memories of. Every broadcast is a return to tracks that accompanied us in clubs, on the radio and at home through headphones.<br><br>
 🔊🎶 <strong>ON AIR:</strong> I start streaming whenever I feel like listening to something.<br><br>
 🎛️🎚️ <strong>IN THE SET:</strong> Music is running (radio) — sometimes a mix, sometimes freestyle chaos. Whatever comes to mind.<br><br>
@@ -3290,7 +3289,7 @@ if (document.readyState === 'loading') {
   }
   function saveIntro() {
     const val = document.getElementById('intro-edit').value;
-    document.getElementById('intro-text').innerHTML = val;
+    document.getElementById('intro-text').innerHTML = val; window._introRaw = val; document.getElementById('intro-edit')._auto = val;
     if (window._fbIntroRef) window.dbSet(window._fbIntroRef, val).catch(e => console.error('Intro save error:', e));
   }
   function saveHwDisclaimer() {
@@ -3484,9 +3483,16 @@ if (document.readyState === 'loading') {
       .catch(e => console.error('delHwImage:', e));
   }
   // HW obrázky listener je registrován v Firebase init bloku
+  // v4.6.4: pole úvodu se plní uloženým textem i se značkami; rozepsaný text se nepřepíše
+  window._fillIntroEdit = function() {
+    const ie = document.getElementById('intro-edit'), it = document.getElementById('intro-text');
+    if (!ie || !it || (ie.value && ie.value !== ie._auto)) return;
+    ie.value = String(window._introRaw != null ? window._introRaw : it.innerHTML).trim();
+    ie._auto = ie.value;
+  };
   function populateTextEdits() {
     try {
-      const it=document.getElementById('intro-text'); const ie=document.getElementById('intro-edit'); if(it&&ie) ie.value=it.innerText;
+      window._fillIntroEdit();
       const ht=document.getElementById('hw-disclaimer-text'); const he=document.getElementById('hw-disclaimer-edit'); if(ht&&he) he.value=ht.innerText;
     } catch(e){ console.warn('populateTextEdits:', e); }
   }
@@ -4537,7 +4543,7 @@ if (document.readyState === 'loading') {
     });
   }, 5000);
 
-  const CURRENT_VERSION = '4.6.3';
+  const CURRENT_VERSION = '4.6.4';
 
   // Auto-login při načtení stránky – admin režim řídí onAuthStateChanged (ne localStorage příznak)
   window.addEventListener('load', async function() {
