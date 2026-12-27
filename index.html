@@ -608,7 +608,7 @@
           document.body.appendChild(box);
         }
         var a = read();
-        box.textContent = 'DIAG v4.6.4 (' + a.length + ')  [klepni sem = smazat]\n' + a.join('\n');
+        box.textContent = 'DIAG v4.6.5 (' + a.length + ')  [klepni sem = smazat]\n' + a.join('\n');
         box.onclick = function(){ try { localStorage.removeItem(KEY); } catch(e){} render(); };
         box.scrollTop = box.scrollHeight;
       }
@@ -2514,7 +2514,7 @@ Pouštím hity uplynulých let, ke kterým máme společné vzpomínky. Každé 
 🔊 <strong>ON AIR:</strong> Bez rozpisu a bez povinností. Stream zapínám, když mám chuť hrát.<br><br>
 🎛️ <strong>V SETU:</strong> Někdy rádio, někdy mix, někdy freestyle chaos. Prostě co mě zrovna napadne.<br><br>
 🖤 <strong>KOMUNITA:</strong> Kdo poslouchá, patří k nám. Napiš do chatu, odkud jsi.<br><br>
-🎧 Celý KLADYXLAND jsem navrhl a propojil sám, jen s pomocí AI asistenta. Svítí ON AIR? Pusť si mě!</p>
+🎧 Celý KLADYXLAND jsem navrhl a propojil sám, jen s pomocí AI asistenta.</p>
           <p id="intro-text-en" style="display:none;">Welcome to KLADYXLAND LIVE: DETECTED. I play all kinds of music and hits from the past years that we share memories of. Every broadcast is a return to tracks that accompanied us in clubs, on the radio and at home through headphones.<br><br>
 🔊🎶 <strong>ON AIR:</strong> I start streaming whenever I feel like listening to something.<br><br>
 🎛️🎚️ <strong>IN THE SET:</strong> Music is running (radio) — sometimes a mix, sometimes freestyle chaos. Whatever comes to mind.<br><br>
@@ -4543,7 +4543,7 @@ if (document.readyState === 'loading') {
     });
   }, 5000);
 
-  const CURRENT_VERSION = '4.6.4';
+  const CURRENT_VERSION = '4.6.5';
 
   // Auto-login při načtení stránky – admin režim řídí onAuthStateChanged (ne localStorage příznak)
   window.addEventListener('load', async function() {
